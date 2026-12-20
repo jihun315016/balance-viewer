@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"& ([IO.Path]::Combine((git rev-parse --show-toplevel), '.codex', 'graphify-watch.ps1'))\"",
+            "statusMessage": "Starting Graphify watcher"
+          }
+        ]
+      }
+    ]
+  }
+}
