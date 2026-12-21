@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="AntdUI" Version="2.4.24" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
