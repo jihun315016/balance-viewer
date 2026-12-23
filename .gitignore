@@ -486,5 +486,6 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# BalanceViewer user settings
-/BalanceViewer/appsettings.json
+# Local credentials, including copies beside the executable
+secrets.json
+appsettings.local.json

@@ -13,6 +13,41 @@ dotnet build BalanceViewer.slnx
 dotnet run --project BalanceViewer
 ```
 
+### 증권사 연결 설정
+
+[appsettings.json](BalanceViewer/appsettings.json)에는 두 증권사의 API 주소만 저장하고 Git에서 관리합니다.
+계좌번호와 인증키는 프로젝트 파일 옆의 `BalanceViewer/secrets.json`에 저장합니다.
+이 파일은 Git에서 제외됩니다. 아래 예시로 파일을 만들고 개인 설정을 입력하세요.
+Debug와 Release 빌드 시 두 JSON 파일을 실행 파일 옆으로 복사합니다.
+
+```json
+{
+  "TossApi": {
+    "ClientId": "",
+    "ClientSecret": ""
+  },
+  "KisApi": {
+    "Accounts": [
+      { "Name": "연금저축", "ProductCode": "22", "AccountNumber": "", "AppKey": "", "AppSecret": "" },
+      { "Name": "ISA", "ProductCode": "01", "AccountNumber": "", "AppKey": "", "AppSecret": "" }
+    ]
+  }
+}
+```
+
+토스증권 인증값을 입력하고, 한국투자증권은 사용할 계좌마다 계좌번호 앞 8자리와 발급받은 키를 입력하세요.
+프로젝트에서 설정을 변경한 뒤 다시 빌드하고 실행하면 적용됩니다.
+
+앱은 실행 파일과 같은 폴더에서 두 JSON 파일을 읽습니다. `dotnet publish`는 기본적으로
+`appsettings.json`만 게시하므로 배포한 PC에서는 `BalanceViewer.exe` 옆에 `secrets.json`을 놓으세요.
+본인 전용 게시 폴더에 인증정보까지 복사하려면 다음 명령을 사용하세요.
+
+```powershell
+dotnet publish BalanceViewer/BalanceViewer.csproj -c Release -p:IncludeLocalSecrets=true
+```
+
+`secrets.json`은 평문입니다. 다른 사람에게 전달할 때는 새 게시 폴더를 사용하고 인증정보를 제외하세요.
+
 ### 예제 화면 열기
 
 ```powershell

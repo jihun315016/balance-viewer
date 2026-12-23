@@ -3,9 +3,41 @@ using BalanceViewer.Models;
 
 namespace BalanceViewer.Services;
 
-public sealed class AssetService(TossApiClient client)
+public sealed class AssetService(TossApiClient client, KisApiClient kis)
 {
     public async Task<AssetSummary> GetAssetSummaryAsync(CancellationToken ct = default)
+    {
+        var toss = GetTossAssetsAsync(ct);
+        var pension = await GetKisAccountAsync("22", ct);
+        var isa = await GetKisAccountAsync("01", ct);
+        return new AssetSummary(DateOnly.FromDateTime(DateTime.Now), await toss, pension, isa);
+    }
+
+    private async Task<KisAccountResult> GetKisAccountAsync(string productCode, CancellationToken ct)
+    {
+        try
+        {
+            return new KisAccountResult(await kis.GetBalanceAsync(productCode, ct));
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            return new KisAccountResult(null, Failed: true);
+        }
+    }
+
+    private async Task<TossAssets?> GetTossAssetsAsync(CancellationToken ct)
+    {
+        try
+        {
+            return await QueryTossAsync(ct);
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            return null;
+        }
+    }
+
+    private async Task<TossAssets> QueryTossAsync(CancellationToken ct)
     {
         string token = await client.ConnectAsync(ct);
         long[] accounts = await client.GetAccountSequencesAsync(token, ct);
@@ -33,9 +65,6 @@ public sealed class AssetService(TossApiClient client)
         }
 
         decimal usdInKrw = Math.Round(usdTotal * rate, 0, MidpointRounding.AwayFromZero);
-        return new AssetSummary(
-            DateOnly.FromDateTime(DateTime.Now),
-            krwPrincipal, krwTotal, usdPrincipal, usdTotal,
-            rate, usdInKrw, krwTotal + usdInKrw);
+        return new TossAssets(krwPrincipal, krwTotal, usdPrincipal, usdTotal, rate, usdInKrw);
     }
 }

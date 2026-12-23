@@ -60,9 +60,26 @@ namespace BalanceViewer.Forms
             usdPrincipal = new AntdUI.Label();
             usdTotalLabel = new AntdUI.Label();
             usdTotal = new AntdUI.Label();
+            pension = new AntdUI.Panel();
+            pensionGrid = new TableLayoutPanel();
+            pensionIcon = new AntdUI.Avatar();
+            pensionTitle = new AntdUI.Label();
+            pensionDivider = new Panel();
+            pensionPrincipalLabel = new AntdUI.Label();
+            pensionPrincipal = new AntdUI.Label();
+            pensionTotalLabel = new AntdUI.Label();
+            pensionTotal = new AntdUI.Label();
+            isa = new AntdUI.Panel();
+            isaGrid = new TableLayoutPanel();
+            isaIcon = new AntdUI.Avatar();
+            isaTitle = new AntdUI.Label();
+            isaDivider = new Panel();
+            isaPrincipalLabel = new AntdUI.Label();
+            isaPrincipal = new AntdUI.Label();
+            isaTotalLabel = new AntdUI.Label();
+            isaTotal = new AntdUI.Label();
             exchange = new AntdUI.Panel();
             exchangeGrid = new TableLayoutPanel();
-            rateLabel = new AntdUI.Label();
             rate = new AntdUI.Label();
             convertedLabel = new AntdUI.Label();
             converted = new AntdUI.Label();
@@ -74,6 +91,10 @@ namespace BalanceViewer.Forms
             krwGrid.SuspendLayout();
             usd.SuspendLayout();
             usdGrid.SuspendLayout();
+            pension.SuspendLayout();
+            pensionGrid.SuspendLayout();
+            isa.SuspendLayout();
+            isaGrid.SuspendLayout();
             exchange.SuspendLayout();
             exchangeGrid.SuspendLayout();
             SuspendLayout();
@@ -98,17 +119,17 @@ namespace BalanceViewer.Forms
             content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             content.RowCount = 4;
             content.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
-            content.RowStyles.Add(new RowStyle(SizeType.Percent, 42F));
-            content.RowStyles.Add(new RowStyle(SizeType.Percent, 58F));
-            content.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 29F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 37F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
             content.Controls.Add(toolbar, 0, 0);
             content.SetColumnSpan(toolbar, 2);
             content.Controls.Add(summary, 0, 1);
             content.SetColumnSpan(summary, 2);
             content.Controls.Add(krw, 0, 2);
             content.Controls.Add(usd, 1, 2);
-            content.Controls.Add(exchange, 0, 3);
-            content.SetColumnSpan(exchange, 2);
+            content.Controls.Add(pension, 0, 3);
+            content.Controls.Add(isa, 1, 3);
             content.Name = "content";
             // toolbar
             toolbar.Dock = DockStyle.Fill;
@@ -137,7 +158,7 @@ namespace BalanceViewer.Forms
             source.Margin = new Padding(0);
             source.TabStop = false;
             source.TextAlign = ContentAlignment.MiddleLeft;
-            source.Text = "│   토스증권";
+            source.Text = "│   토스증권  ·  한국투자증권";
             source.Name = "source";
             // date
             date.Dock = DockStyle.Fill;
@@ -156,8 +177,8 @@ namespace BalanceViewer.Forms
             // summary
             summary.Controls.Add(summaryGrid);
             summary.Dock = DockStyle.Fill;
-            summary.Margin = new Padding(0, 0, 0, 20);
-            summary.Padding = new Padding(30, 10, 30, 10);
+            summary.Margin = new Padding(0, 0, 0, 16);
+            summary.Padding = new Padding(30, 4, 30, 4);
             summary.Radius = 8;
             summary.BorderWidth = 1F;
             summary.Name = "summary";
@@ -212,7 +233,7 @@ namespace BalanceViewer.Forms
             krw.Controls.Add(krwGrid);
             krw.Dock = DockStyle.Fill;
             krw.Margin = new Padding(0, 0, 10, 0);
-            krw.Padding = new Padding(24, 12, 24, 16);
+            krw.Padding = new Padding(24, 8, 24, 8);
             krw.Radius = 8;
             krw.BorderWidth = 1F;
             krw.Name = "krw";
@@ -225,10 +246,10 @@ namespace BalanceViewer.Forms
             krwGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
             krwGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             krwGrid.RowCount = 4;
-            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 27F));
             krwGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
-            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
-            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 36F));
+            krwGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 37F));
             krwGrid.Controls.Add(krwIcon, 0, 0);
             krwGrid.Controls.Add(krwTitle, 1, 0);
             krwGrid.SetColumnSpan(krwTitle, 2);
@@ -254,7 +275,7 @@ namespace BalanceViewer.Forms
             krwTitle.Margin = new Padding(0);
             krwTitle.TabStop = false;
             krwTitle.TextAlign = ContentAlignment.MiddleLeft;
-            krwTitle.Text = "원화   KRW";
+            krwTitle.Text = "토스증권   ·   원화 KRW";
             krwTitle.Name = "krwTitle";
             // krwDivider
             krwDivider.Dock = DockStyle.Fill;
@@ -292,7 +313,7 @@ namespace BalanceViewer.Forms
             usd.Controls.Add(usdGrid);
             usd.Dock = DockStyle.Fill;
             usd.Margin = new Padding(10, 0, 0, 0);
-            usd.Padding = new Padding(24, 12, 24, 16);
+            usd.Padding = new Padding(24, 8, 24, 8);
             usd.Radius = 8;
             usd.BorderWidth = 1F;
             usd.Name = "usd";
@@ -304,11 +325,12 @@ namespace BalanceViewer.Forms
             usdGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 44F));
             usdGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
             usdGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            usdGrid.RowCount = 4;
-            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+            usdGrid.RowCount = 5;
+            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 27F));
             usdGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
-            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
-            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 24F));
+            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 24F));
+            usdGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             usdGrid.Controls.Add(usdIcon, 0, 0);
             usdGrid.Controls.Add(usdTitle, 1, 0);
             usdGrid.SetColumnSpan(usdTitle, 2);
@@ -320,6 +342,8 @@ namespace BalanceViewer.Forms
             usdGrid.Controls.Add(usdTotalLabel, 0, 3);
             usdGrid.SetColumnSpan(usdTotalLabel, 2);
             usdGrid.Controls.Add(usdTotal, 2, 3);
+            usdGrid.Controls.Add(exchange, 0, 4);
+            usdGrid.SetColumnSpan(exchange, 3);
             usdGrid.Name = "usdGrid";
             // usdIcon
             usdIcon.Anchor = AnchorStyles.Left;
@@ -334,7 +358,7 @@ namespace BalanceViewer.Forms
             usdTitle.Margin = new Padding(0);
             usdTitle.TabStop = false;
             usdTitle.TextAlign = ContentAlignment.MiddleLeft;
-            usdTitle.Text = "달러   USD";
+            usdTitle.Text = "토스증권   ·   달러 USD";
             usdTitle.Name = "usdTitle";
             // usdDivider
             usdDivider.Dock = DockStyle.Fill;
@@ -368,37 +392,187 @@ namespace BalanceViewer.Forms
             usdTotal.TextAlign = ContentAlignment.MiddleRight;
             usdTotal.Text = "-";
             usdTotal.Name = "usdTotal";
+            // pension
+            pension.Controls.Add(pensionGrid);
+            pension.Dock = DockStyle.Fill;
+            pension.Margin = new Padding(0, 16, 10, 0);
+            pension.Padding = new Padding(24, 8, 24, 8);
+            pension.Radius = 8;
+            pension.BorderWidth = 1F;
+            pension.Name = "pension";
+            // pensionGrid
+            pensionGrid.Dock = DockStyle.Fill;
+            pensionGrid.BackColor = Color.Transparent;
+            pensionGrid.Margin = new Padding(0);
+            pensionGrid.ColumnCount = 3;
+            pensionGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 44F));
+            pensionGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+            pensionGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pensionGrid.RowCount = 4;
+            pensionGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+            pensionGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            pensionGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            pensionGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            pensionGrid.Controls.Add(pensionIcon, 0, 0);
+            pensionGrid.Controls.Add(pensionTitle, 1, 0);
+            pensionGrid.SetColumnSpan(pensionTitle, 2);
+            pensionGrid.Controls.Add(pensionDivider, 0, 1);
+            pensionGrid.SetColumnSpan(pensionDivider, 3);
+            pensionGrid.Controls.Add(pensionPrincipalLabel, 0, 2);
+            pensionGrid.SetColumnSpan(pensionPrincipalLabel, 2);
+            pensionGrid.Controls.Add(pensionPrincipal, 2, 2);
+            pensionGrid.Controls.Add(pensionTotalLabel, 0, 3);
+            pensionGrid.SetColumnSpan(pensionTotalLabel, 2);
+            pensionGrid.Controls.Add(pensionTotal, 2, 3);
+            pensionGrid.Name = "pensionGrid";
+            // pensionIcon
+            pensionIcon.Anchor = AnchorStyles.Left;
+            pensionIcon.Margin = new Padding(0);
+            pensionIcon.Round = true;
+            pensionIcon.Size = new Size(32, 32);
+            pensionIcon.TabStop = false;
+            pensionIcon.Text = "₩";
+            pensionIcon.Name = "pensionIcon";
+            // pensionTitle
+            pensionTitle.Dock = DockStyle.Fill;
+            pensionTitle.Margin = new Padding(0);
+            pensionTitle.TabStop = false;
+            pensionTitle.TextAlign = ContentAlignment.MiddleLeft;
+            pensionTitle.Text = "한국투자증권   ·   연금저축";
+            pensionTitle.Name = "pensionTitle";
+            // pensionDivider
+            pensionDivider.Dock = DockStyle.Fill;
+            pensionDivider.Margin = new Padding(0);
+            pensionDivider.Name = "pensionDivider";
+            // pensionPrincipalLabel
+            pensionPrincipalLabel.Dock = DockStyle.Fill;
+            pensionPrincipalLabel.Margin = new Padding(0);
+            pensionPrincipalLabel.TabStop = false;
+            pensionPrincipalLabel.TextAlign = ContentAlignment.MiddleLeft;
+            pensionPrincipalLabel.Text = "투자원금";
+            pensionPrincipalLabel.Name = "pensionPrincipalLabel";
+            // pensionPrincipal
+            pensionPrincipal.Dock = DockStyle.Fill;
+            pensionPrincipal.Margin = new Padding(0);
+            pensionPrincipal.TabStop = false;
+            pensionPrincipal.TextAlign = ContentAlignment.MiddleRight;
+            pensionPrincipal.Text = "-";
+            pensionPrincipal.Name = "pensionPrincipal";
+            // pensionTotalLabel
+            pensionTotalLabel.Dock = DockStyle.Fill;
+            pensionTotalLabel.Margin = new Padding(0);
+            pensionTotalLabel.TabStop = false;
+            pensionTotalLabel.TextAlign = ContentAlignment.MiddleLeft;
+            pensionTotalLabel.Text = "총 평가자산";
+            pensionTotalLabel.Name = "pensionTotalLabel";
+            // pensionTotal
+            pensionTotal.Dock = DockStyle.Fill;
+            pensionTotal.Margin = new Padding(0);
+            pensionTotal.TabStop = false;
+            pensionTotal.TextAlign = ContentAlignment.MiddleRight;
+            pensionTotal.Text = "-";
+            pensionTotal.Name = "pensionTotal";
+            // isa
+            isa.Controls.Add(isaGrid);
+            isa.Dock = DockStyle.Fill;
+            isa.Margin = new Padding(10, 16, 0, 0);
+            isa.Padding = new Padding(24, 8, 24, 8);
+            isa.Radius = 8;
+            isa.BorderWidth = 1F;
+            isa.Name = "isa";
+            // isaGrid
+            isaGrid.Dock = DockStyle.Fill;
+            isaGrid.BackColor = Color.Transparent;
+            isaGrid.Margin = new Padding(0);
+            isaGrid.ColumnCount = 3;
+            isaGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 44F));
+            isaGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+            isaGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            isaGrid.RowCount = 4;
+            isaGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
+            isaGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            isaGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            isaGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            isaGrid.Controls.Add(isaIcon, 0, 0);
+            isaGrid.Controls.Add(isaTitle, 1, 0);
+            isaGrid.SetColumnSpan(isaTitle, 2);
+            isaGrid.Controls.Add(isaDivider, 0, 1);
+            isaGrid.SetColumnSpan(isaDivider, 3);
+            isaGrid.Controls.Add(isaPrincipalLabel, 0, 2);
+            isaGrid.SetColumnSpan(isaPrincipalLabel, 2);
+            isaGrid.Controls.Add(isaPrincipal, 2, 2);
+            isaGrid.Controls.Add(isaTotalLabel, 0, 3);
+            isaGrid.SetColumnSpan(isaTotalLabel, 2);
+            isaGrid.Controls.Add(isaTotal, 2, 3);
+            isaGrid.Name = "isaGrid";
+            // isaIcon
+            isaIcon.Anchor = AnchorStyles.Left;
+            isaIcon.Margin = new Padding(0);
+            isaIcon.Round = true;
+            isaIcon.Size = new Size(32, 32);
+            isaIcon.TabStop = false;
+            isaIcon.Text = "₩";
+            isaIcon.Name = "isaIcon";
+            // isaTitle
+            isaTitle.Dock = DockStyle.Fill;
+            isaTitle.Margin = new Padding(0);
+            isaTitle.TabStop = false;
+            isaTitle.TextAlign = ContentAlignment.MiddleLeft;
+            isaTitle.Text = "한국투자증권   ·   중개형 ISA";
+            isaTitle.Name = "isaTitle";
+            // isaDivider
+            isaDivider.Dock = DockStyle.Fill;
+            isaDivider.Margin = new Padding(0);
+            isaDivider.Name = "isaDivider";
+            // isaPrincipalLabel
+            isaPrincipalLabel.Dock = DockStyle.Fill;
+            isaPrincipalLabel.Margin = new Padding(0);
+            isaPrincipalLabel.TabStop = false;
+            isaPrincipalLabel.TextAlign = ContentAlignment.MiddleLeft;
+            isaPrincipalLabel.Text = "투자원금";
+            isaPrincipalLabel.Name = "isaPrincipalLabel";
+            // isaPrincipal
+            isaPrincipal.Dock = DockStyle.Fill;
+            isaPrincipal.Margin = new Padding(0);
+            isaPrincipal.TabStop = false;
+            isaPrincipal.TextAlign = ContentAlignment.MiddleRight;
+            isaPrincipal.Text = "-";
+            isaPrincipal.Name = "isaPrincipal";
+            // isaTotalLabel
+            isaTotalLabel.Dock = DockStyle.Fill;
+            isaTotalLabel.Margin = new Padding(0);
+            isaTotalLabel.TabStop = false;
+            isaTotalLabel.TextAlign = ContentAlignment.MiddleLeft;
+            isaTotalLabel.Text = "총 평가자산";
+            isaTotalLabel.Name = "isaTotalLabel";
+            // isaTotal
+            isaTotal.Dock = DockStyle.Fill;
+            isaTotal.Margin = new Padding(0);
+            isaTotal.TabStop = false;
+            isaTotal.TextAlign = ContentAlignment.MiddleRight;
+            isaTotal.Text = "-";
+            isaTotal.Name = "isaTotal";
             // exchange
             exchange.Controls.Add(exchangeGrid);
             exchange.Dock = DockStyle.Fill;
-            exchange.Margin = new Padding(0, 20, 0, 0);
-            exchange.Padding = new Padding(24, 0, 24, 0);
+            exchange.Margin = new Padding(0, 2, 0, 4);
+            exchange.Padding = new Padding(12, 0, 12, 0);
             exchange.Radius = 8;
-            exchange.BorderWidth = 1F;
             exchange.Name = "exchange";
             // exchangeGrid
             exchangeGrid.Dock = DockStyle.Fill;
             exchangeGrid.BackColor = Color.Transparent;
             exchangeGrid.Margin = new Padding(0);
-            exchangeGrid.ColumnCount = 4;
-            exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 166F));
+            exchangeGrid.ColumnCount = 3;
+            exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 78F));
+            exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 146F));
             exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 174F));
-            exchangeGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 218F));
             exchangeGrid.RowCount = 1;
             exchangeGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            exchangeGrid.Controls.Add(rateLabel, 0, 0);
+            exchangeGrid.Controls.Add(convertedLabel, 0, 0);
             exchangeGrid.Controls.Add(rate, 1, 0);
-            exchangeGrid.Controls.Add(convertedLabel, 2, 0);
-            exchangeGrid.Controls.Add(converted, 3, 0);
+            exchangeGrid.Controls.Add(converted, 2, 0);
             exchangeGrid.Name = "exchangeGrid";
-            // rateLabel
-            rateLabel.Dock = DockStyle.Fill;
-            rateLabel.Margin = new Padding(0);
-            rateLabel.TabStop = false;
-            rateLabel.TextAlign = ContentAlignment.MiddleLeft;
-            rateLabel.Text = "USD/KRW 매매기준율";
-            rateLabel.Name = "rateLabel";
             // rate
             rate.Dock = DockStyle.Fill;
             rate.Margin = new Padding(0);
@@ -410,8 +584,8 @@ namespace BalanceViewer.Forms
             convertedLabel.Dock = DockStyle.Fill;
             convertedLabel.Margin = new Padding(0);
             convertedLabel.TabStop = false;
-            convertedLabel.TextAlign = ContentAlignment.MiddleRight;
-            convertedLabel.Text = "달러 자산 원화 환산";
+            convertedLabel.TextAlign = ContentAlignment.MiddleLeft;
+            convertedLabel.Text = "원화 환산";
             convertedLabel.Name = "convertedLabel";
             // converted
             converted.Dock = DockStyle.Fill;
@@ -434,6 +608,10 @@ namespace BalanceViewer.Forms
             Text = "BalanceViewer";
             exchangeGrid.ResumeLayout(false);
             exchange.ResumeLayout(false);
+            isaGrid.ResumeLayout(false);
+            isa.ResumeLayout(false);
+            pensionGrid.ResumeLayout(false);
+            pension.ResumeLayout(false);
             usdGrid.ResumeLayout(false);
             usd.ResumeLayout(false);
             krwGrid.ResumeLayout(false);
@@ -478,9 +656,26 @@ namespace BalanceViewer.Forms
         private AntdUI.Label usdPrincipal;
         private AntdUI.Label usdTotalLabel;
         private AntdUI.Label usdTotal;
+        private AntdUI.Panel pension;
+        private TableLayoutPanel pensionGrid;
+        private AntdUI.Avatar pensionIcon;
+        private AntdUI.Label pensionTitle;
+        private Panel pensionDivider;
+        private AntdUI.Label pensionPrincipalLabel;
+        private AntdUI.Label pensionPrincipal;
+        private AntdUI.Label pensionTotalLabel;
+        private AntdUI.Label pensionTotal;
+        private AntdUI.Panel isa;
+        private TableLayoutPanel isaGrid;
+        private AntdUI.Avatar isaIcon;
+        private AntdUI.Label isaTitle;
+        private Panel isaDivider;
+        private AntdUI.Label isaPrincipalLabel;
+        private AntdUI.Label isaPrincipal;
+        private AntdUI.Label isaTotalLabel;
+        private AntdUI.Label isaTotal;
         private AntdUI.Panel exchange;
         private TableLayoutPanel exchangeGrid;
-        private AntdUI.Label rateLabel;
         private AntdUI.Label rate;
         private AntdUI.Label convertedLabel;
         private AntdUI.Label converted;

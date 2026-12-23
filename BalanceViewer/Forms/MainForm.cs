@@ -19,18 +19,20 @@ public partial class MainForm : AntdUI.Window
         Font = AppFonts.Default;
         BackColor = AppColors.Background;
         ForeColor = AppColors.TextPrimary;
-        heading.Font = krwTotal.Font = usdTotal.Font = converted.Font = AppFonts.Title;
-        totalTitle.Font = krwTitle.Font = usdTitle.Font = rate.Font =
-            krwPrincipal.Font = usdPrincipal.Font = AppFonts.SectionTitle;
+        heading.Font = krwTotal.Font = usdTotal.Font = pensionTotal.Font = isaTotal.Font = converted.Font = AppFonts.Title;
+        totalTitle.Font = krwTitle.Font = usdTitle.Font = pensionTitle.Font = isaTitle.Font = convertedLabel.Font =
+            krwPrincipal.Font = usdPrincipal.Font = pensionPrincipal.Font = isaPrincipal.Font = AppFonts.SectionTitle;
+        rate.Font = AppFonts.Caption;
         var totalFont = new Font(AppFonts.Title.FontFamily, 28, FontStyle.Bold);
         totalValue.Font = totalFont;
         foreach (var label in new[] { source, date, totalTitle, totalUnit, krwPrincipalLabel, krwTotalLabel,
-                                      usdPrincipalLabel, usdTotalLabel, rateLabel, convertedLabel })
+                                      usdPrincipalLabel, usdTotalLabel, pensionPrincipalLabel, pensionTotalLabel,
+                                      isaPrincipalLabel, isaTotalLabel, rate })
         {
             label.ForeColor = AppColors.TextSecondary;
         }
 
-        foreach (var panel in new[] { summary, krw, usd, exchange })
+        foreach (var panel in new[] { summary, krw, usd, pension, isa })
         {
             panel.Back = AppColors.Surface;
             panel.BorderColor = AppColors.Border;
@@ -39,15 +41,14 @@ public partial class MainForm : AntdUI.Window
         summary.BackExtend = "90, #FFFFFF, #E6F4FF";
         coins.BackColor = Color.Transparent;
         coins.ImageSvg = CoinsSvg;
-        krwDivider.BackColor = usdDivider.BackColor = AppColors.Border;
-        krwIcon.Font = usdIcon.Font = AppFonts.SectionTitle;
-        krwIcon.BackColor = AppColors.SelectedRow;
-        krwIcon.ForeColor = AppColors.Primary;
+        krwDivider.BackColor = usdDivider.BackColor = pensionDivider.BackColor = isaDivider.BackColor = AppColors.Border;
+        krwIcon.Font = usdIcon.Font = pensionIcon.Font = isaIcon.Font = AppFonts.SectionTitle;
+        krwIcon.BackColor = pensionIcon.BackColor = isaIcon.BackColor = AppColors.SelectedRow;
+        krwIcon.ForeColor = pensionIcon.ForeColor = isaIcon.ForeColor = AppColors.Primary;
+        exchange.Back = AppColors.SelectedRow;
         converted.ForeColor = AppColors.Primary;
         usdIcon.BackColor = Color.FromArgb(222, 245, 237);
         usdIcon.ForeColor = Color.FromArgb(9, 117, 99);
-        rateLabel.PrefixSvg = "SwapOutlined";
-        rateLabel.PrefixColor = AppColors.Primary;
         date.PrefixSvg = "CalendarOutlined";
         refreshButton.Font = AppFonts.Button;
         refreshButton.Radius = AppLayout.Radius;
@@ -73,7 +74,11 @@ public partial class MainForm : AntdUI.Window
         refreshButton.Enabled = false;
         try
         {
-            _service ??= new AssetService(new TossApiClient(_httpClient, TossConfig.Load()));
+            if (_service is null)
+            {
+                var (toss, kis) = ApiSettings.Load();
+                _service = new AssetService(new TossApiClient(_httpClient, toss), new KisApiClient(_httpClient, kis));
+            }
             AssetSummary result = await _service.GetAssetSummaryAsync(ct);
             if (!ct.IsCancellationRequested && !IsDisposed)
             {
@@ -89,7 +94,7 @@ public partial class MainForm : AntdUI.Window
             if (_service is null)
             {
                 date.Text = "연동 설정 필요";
-                UiMessage.Warning(this, "appsettings.json의 TossApi 설정에서 BaseUrl, ClientId, ClientSecret을 확인해 주세요.");
+                UiMessage.Warning(this, "실행 파일과 같은 폴더의 appsettings.json과 secrets.json을 확인해 주세요.");
             }
             else
             {
@@ -110,15 +115,49 @@ public partial class MainForm : AntdUI.Window
     {
         var format = CultureInfo.InvariantCulture;
         date.Text = "기준일  " + result.BaseDate.ToString("yyyy-MM-dd", format);
-        totalValue.Text = result.TotalAsset.ToString("N0", format);
-        totalUnit.Text = "KRW";
-        krwPrincipal.Text = result.KrwPrincipal.ToString("N0", format) + " KRW";
-        krwTotal.Text = result.KrwTotalAsset.ToString("N0", format) + " KRW";
-        usdPrincipal.Text = result.UsdPrincipal.ToString("N2", format) + " USD";
-        usdTotal.Text = result.UsdTotalAsset.ToString("N2", format) + " USD";
-        rate.Text = result.ExchangeRate.ToString("N2", format);
-        converted.Text = result.UsdAssetInKrw.ToString("N0", format) + " KRW";
+        totalTitle.Text = (result.Toss, result.Pension.Balance, result.Isa.Balance) switch
+        {
+            (null, null, null) => "조회 실패",
+            (_, null, null) => "토스증권 총자산",
+            (not null, not null, not null) => "총자산",
+            _ => "조회된 자산 합계"
+        };
+        totalValue.Text = result.TotalAsset?.ToString("N0", format) ?? "-";
+        totalUnit.Text = result.TotalAsset.HasValue ? "KRW" : "";
+
+        var toss = result.Toss;
+        krwPrincipal.Text = toss is null ? "-" : FormatWon(toss.KrwPrincipal);
+        krwTotal.Text = toss is null ? "조회 실패" : FormatWon(toss.KrwTotalAsset);
+        usdPrincipal.Text = toss is null ? "-" : toss.UsdPrincipal.ToString("N2", format) + " USD";
+        usdTotal.Text = toss is null ? "조회 실패" : toss.UsdTotalAsset.ToString("N2", format) + " USD";
+        rate.Text = toss is null ? "-" : $"1 USD = {toss.ExchangeRate.ToString("N2", format)} KRW";
+        converted.Text = toss is null ? "-" : FormatWon(toss.UsdAssetInKrw);
+        DisplayKisAccount(result.Pension, pensionPrincipal, pensionTotal);
+        DisplayKisAccount(result.Isa, isaPrincipal, isaTotal);
+
+        if (result.HasFailure)
+        {
+            UiMessage.Warning(this, "조회에 실패한 계좌가 있습니다. 연동 설정과 네트워크를 확인한 뒤 새로고침해 주세요.");
+        }
     }
+
+    private static void DisplayKisAccount(KisAccountResult account, AntdUI.Label principal, AntdUI.Label total)
+    {
+        if (account.Balance is { } balance)
+        {
+            principal.Text = FormatWon(balance.Principal);
+            total.Text = FormatWon(balance.TotalAsset);
+            total.ForeColor = AppColors.TextPrimary;
+        }
+        else
+        {
+            principal.Text = "-";
+            total.Text = account.Failed ? "조회 실패" : "설정 필요";
+            total.ForeColor = AppColors.TextSecondary;
+        }
+    }
+
+    private static string FormatWon(decimal value) => value.ToString("N0", CultureInfo.InvariantCulture) + " KRW";
 
     private const string CoinsSvg = """
         <svg xmlns="http://www.w3.org/2000/svg" width="260" height="132" viewBox="0 0 260 132">

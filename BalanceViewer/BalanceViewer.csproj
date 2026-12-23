@@ -11,7 +11,11 @@
 
   <ItemGroup>
     <PackageReference Include="AntdUI" Version="2.4.24" />
-    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Update="secrets.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true">
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      <CopyToPublishDirectory Condition="'$(IncludeLocalSecrets)' == 'true'">PreserveNewest</CopyToPublishDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
